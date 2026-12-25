@@ -10,6 +10,17 @@
   button{flex:1;padding:9px;border:0;border-radius:6px;font-weight:600;cursor:pointer;color:#fff}
   #start{background:#2e9e5b}#stop{background:#e8505b}
   button:disabled{opacity:.45;cursor:default}
+  .picker{border:1px solid #ccc;border-radius:6px;overflow:hidden}
+  .picker:focus-within{border-color:#e8505b}
+  #countryBtn{display:flex;align-items:center;gap:6px;width:100%;padding:7px 8px;background:#fff;color:#222;font:inherit;font-size:13px;text-align:left}
+  #countryLabel{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #countryPanel{border-top:1px solid #eee}
+  #countrySearch{border:0;border-bottom:1px solid #eee;border-radius:0;outline:0}
+  #countryList{max-height:112px;overflow-y:auto}
+  #countryList label{display:flex;align-items:center;gap:8px;margin:0;padding:5px 8px;font-size:13px;color:#222;cursor:pointer}
+  #countryList label:hover,#countryList label:focus-within{background:#fdeeef}
+  #countryList input{width:auto;margin:0;flex:none}
+  #countryList p{margin:0;padding:8px;font-size:12px;color:#777}
   .stats{margin-top:12px;font-size:12px;background:#f5f5f7;border-radius:6px;padding:8px;line-height:1.6}
   #status{font-weight:600}
 </style></head>
@@ -23,16 +34,24 @@
     <div><label>Min delay (sec)</label><input id="dmin" type="number" min="1" value="4"></div>
     <div><label>Max delay (sec)</label><input id="dmax" type="number" min="1" value="9"></div>
   </div>
-  <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#222;margin-top:10px">
-    <input id="usOnly" type="checkbox" checked style="width:auto"> Connect US profiles only
-  </label>
+  <label for="countryBtn">Countries to connect with</label>
+  <div class="picker">
+    <button id="countryBtn" type="button" aria-expanded="false" aria-controls="countryPanel">
+      <span id="countryLabel"></span><span aria-hidden="true">▾</span>
+    </button>
+    <div id="countryPanel" hidden>
+      <input id="countrySearch" type="search" placeholder="Search country…" aria-label="Search country" autocomplete="off">
+      <div id="countryList"></div>
+    </div>
+  </div>
   <div class="btns"><button id="start">Start</button><button id="stop">Stop</button></div>
   <div class="stats">
     Status: <span id="status">Idle</span><br>
     Profiles scrolled: <b id="scrolled">0</b><br>
-    Connected: <b id="sent">0</b> &nbsp; Not US: <b id="notUS">0</b><br>
+    Connected: <b id="sent">0</b> &nbsp; Other country: <b id="otherCountry">0</b><br>
     Skipped: <b id="skipped">0</b> &nbsp; Already: <b id="already">0</b><br>
     <span id="msg" style="color:#777"></span>
   </div>
+<script src="countries.js"></script>
 <script src="popup.js"></script>
 </body></html>

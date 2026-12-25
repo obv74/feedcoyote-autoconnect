@@ -159,10 +159,10 @@
 
         const name = cardName(card);
         const loc = cardLocation(card);
-        if (settings.usOnly && !window.__fcIsUS(loc)) {
-          stats.notUS++;
+        if (settings.countries.length && !settings.countries.includes(window.__fcCountryOf(loc))) {
+          stats.otherCountry++;
           card.scrollIntoView({ block: 'center' });
-          save({ msg: `Not US, skipped: ${name} (${loc || 'no location'})` });
+          save({ msg: `Other country, skipped: ${name} (${loc || 'no location'})` });
           await sleep(80);
           continue;
         }
@@ -180,8 +180,8 @@
 
   chrome.runtime.onMessage.addListener(msg => {
     if (msg.cmd === 'start' && !running) {
-      settings = { skip: 0, max: 0, dmin: 4, dmax: 9, usOnly: true, ...msg.settings };
-      stats = { running: true, sent: 0, skipped: 0, already: 0, notUS: 0, scrolled: 0, msg: '' };
+      settings = { skip: 0, max: 0, dmin: 4, dmax: 9, countries: ['US'], ...msg.settings };
+      stats = { running: true, sent: 0, skipped: 0, already: 0, otherCountry: 0, scrolled: 0, msg: '' };
       document.querySelectorAll('[data-fc-done]').forEach(c => delete c.dataset.fcDone);
       running = true;
       save();
