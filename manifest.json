@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Feedcoyote Auto Connect",
+  "version": "1.2.0",
+  "description": "Auto-sends connection requests on the Feedcoyote Coyotes/Network page.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://feedcoyote.com/*",
+    "https://*.feedcoyote.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Feedcoyote Auto Connect"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://feedcoyote.com/*",
+        "https://*.feedcoyote.com/*"
+      ],
+      "js": [
+        "us-location.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
